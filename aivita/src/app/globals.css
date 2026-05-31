@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --blue-primary: #1A4A8A;
+  --blue-light: #EBF1FA;
+  --blue-mid: #2D5FA0;
+  --coral: #E8623A;
+  --coral-light: #FDF0EB;
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #E8E6E0;
+  --border-light: #F0EEE8;
+  --text-primary: #1C1C1A;
+  --text-secondary: #6B6963;
+  --text-muted: #9B9790;
+  --success: #0F6E56;
+  --success-light: #E8F5F1;
+  --warning: #BA7517;
+  --warning-light: #FEF3DC;
+  --danger: #A32D2D;
+  --danger-light: #FAEAEA;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-elevated: 0 4px 16px rgba(0,0,0,0.08);
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::selection { background: var(--blue-light); color: var(--blue-primary); }
+:focus-visible { outline: 3px solid var(--blue-primary); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes softPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.97); } }
+@keyframes sosPulse { 0% { box-shadow: 0 0 0 0 rgba(163,45,45,0.35); } 70% { box-shadow: 0 0 0 24px rgba(163,45,45,0); } 100% { box-shadow: 0 0 0 0 rgba(163,45,45,0); } }
+@keyframes breatheCircle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes slideIn { from { transform: translateX(-100%); } to { transform: none; } }
+
+.anim-fade-up    { animation: fadeUp 0.4s ease both; }
+.anim-fade-in    { animation: fadeIn 0.3s ease both; }
+.anim-slide-down { animation: slideDown 0.3s ease both; }
+.anim-scale-in   { animation: scaleIn 0.3s ease both; }
+.anim-soft-pulse { animation: softPulse 2.4s ease-in-out infinite; }
+.anim-sos-pulse  { animation: sosPulse 2s ease-out infinite; }
+.anim-breathe    { animation: breatheCircle 4s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+.skeleton {
+  background: linear-gradient(90deg, #F0EEE8 25%, #E8E6E0 50%, #F0EEE8 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+.page-enter { animation: fadeUp 0.4s ease both; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

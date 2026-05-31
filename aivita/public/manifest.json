@@ -1,0 +1,13 @@
+{
+  "name": "AIVITA — AI Healthcare Companion",
+  "short_name": "AIVITA",
+  "description": "Your AI-powered healthcare companion for elderly care, medicine reminders, and family safety",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#1A4A8A",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+  ]
+}
